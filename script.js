@@ -4,7 +4,7 @@ const allChoices = [
     "Capital in the Twenty-First Century",
     "Salt, Fat, Acid, Heat",
     "Sapiens",
-    "A Thousand Plateus",
+    "A Thousand Plateaus",
     "Philosophy of Mathematics",
     "Elementary Analysis",
     "Linear Algebra and its Applications",
@@ -27,11 +27,46 @@ const allChoices = [
 class ChoiceProcess {
     constructor(choices) {
         this.initRanking = choices;
-        this.PopulateInitRankTable();
+        this.populateInitRankTable();
+        this.waitForWinner = true;
+
+        this.inProcessRanking = this.initRanking;
+        let randIdx = this.randIndex(this.inProcessRanking.length);
+        this.pivotIdx = randIdx;
+        this.pivot = this.inProcessRanking[this.pivotIdx];
+        this.upperSegment = [];
+        this.lowerSegment = [];
+
+        this.inProcessRanking.forEach((choice, index)=> {
+            if(index < this.pivotIdx) {
+                this.upperSegment.push(choice);
+            }
+            else {
+                this.lowerSegment.push(choice);
+            }
+        })
+
+        document.getElementById('left-container').querySelector('h2').innerHTML = this.pivot;
+
+        for(let currentIndex = 0; currentIndex < this.inProcessRanking.length; currentIndex++) {
+            if(currentIndex !== this.pivotIdx) {
+                let currentCandidate = this.inProcessRanking[currentIndex];
+                document.getElementById('right-container').querySelector('h2').innerHTML = currentCandidate;
+                // while(this.waitForWinner) {
+                //    console.log("whoops")
+                //}
+                this.waitForWinner = true;
+                
+            }
+        }
 
     }
 
-    PopulateInitRankTable() {
+    randIndex(lengthOfList) {
+        return Math.floor(Math.random()*lengthOfList)
+    }
+
+    populateInitRankTable() {
         const rankTable = document.getElementById('rank-table');
         allChoices.forEach((choice, index) => {
             const newRow = document.createElement('tr');
@@ -49,6 +84,7 @@ class ChoiceProcess {
         })
 
     }
+
 }
 
 const c = new ChoiceProcess(allChoices);
