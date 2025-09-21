@@ -2,10 +2,43 @@
 <html>
 <head>
     <meta charset="UTF-8" />
-    <title>New document</title>
+    <title>Choice Ranker</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div id="title">
+        <h1> Which would you rather keep? </h1>
+    </div>
+    <div id="main-container">
+        <div id="comparison-container">
+            <div id="left-container">
+                <h2>Left Option</h2>
+            </div><div id="right-container">
+                <h2>Right Option</h2>
+            </div>
+        </div>
+    </div>
     <script src="script.js"></script>
+    <script>
+        let hoverColor = '#8f8';
+        let BGcolor = 'white';
+        const leftBox = document.getElementById('left-container');
+        const rightBox = document.getElementById('right-container');
+        leftBox.addEventListener('mouseover', () => {
+            leftBox.style.backgroundColor = hoverColor;
+        })
+        leftBox.addEventListener('mouseout', () => {
+            leftBox.style.backgroundColor = BGcolor;
+        })
+        rightBox.addEventListener('mouseover', () => {
+            rightBox.style.backgroundColor = hoverColor;
+        })
+        rightBox.addEventListener('mouseout', () => {
+            rightBox.style.backgroundColor = BGcolor;
+        })
+    </script>
 </body>
 </html>
