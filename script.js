@@ -24,41 +24,16 @@ const allChoices = [
     "XBOX wireless controller",
 ]
 
+
+
 class ChoiceProcess {
     constructor(choices) {
         this.initRanking = choices;
-        this.populateInitRankTable();
-        this.waitForWinner = true;
-
-        this.inProcessRanking = this.initRanking;
-        let randIdx = this.randIndex(this.inProcessRanking.length);
-        this.pivotIdx = randIdx;
-        this.pivot = this.inProcessRanking[this.pivotIdx];
-        this.upperSegment = [];
-        this.lowerSegment = [];
-
-        this.inProcessRanking.forEach((choice, index)=> {
-            if(index < this.pivotIdx) {
-                this.upperSegment.push(choice);
-            }
-            else {
-                this.lowerSegment.push(choice);
-            }
+        this.pivIdx = this.randIndex(this.initRanking.length)
+        this.initPivot = this.initRanking[this.pivIdx]
+        this.remainingChoices = this.initRanking.filter((element, index)=>{
+            return index !== this.pivIdx;
         })
-
-        document.getElementById('left-container').querySelector('h2').innerHTML = this.pivot;
-
-        for(let currentIndex = 0; currentIndex < this.inProcessRanking.length; currentIndex++) {
-            if(currentIndex !== this.pivotIdx) {
-                let currentCandidate = this.inProcessRanking[currentIndex];
-                document.getElementById('right-container').querySelector('h2').innerHTML = currentCandidate;
-                // while(this.waitForWinner) {
-                //    console.log("whoops")
-                //}
-                this.waitForWinner = true;
-                
-            }
-        }
 
     }
 
@@ -66,27 +41,48 @@ class ChoiceProcess {
         return Math.floor(Math.random()*lengthOfList)
     }
 
-    populateInitRankTable() {
-        const rankTable = document.getElementById('rank-table');
-        allChoices.forEach((choice, index) => {
-            const newRow = document.createElement('tr');
-            const newTd = document.createElement('td');
+}
 
-            newTd.innerHTML = ''
-            let newIndex = index + 1;
-            newTd.innerHTML += newIndex;
-            newTd.innerHTML += '. ';
-            newTd.innerHTML += choice;
-            
-            newRow.appendChild(newTd);
+function populateRankTable(rankedList, currPiv) {
+    const rankTable = document.getElementById('rank-table');
+    
+    rankedList.forEach((choice, index) => {
+        const newRow = document.createElement('tr');
+        const newTd = document.createElement('td');
 
-            rankTable.appendChild(newRow);
-        })
+        newTd.innerHTML = ''
+        let newIndex = index + 1;
+        
+        newTd.innerHTML += newIndex;
+        newTd.innerHTML += '. ';
+        newTd.innerHTML += index === currPiv ? '<strong>' + choice + '</strong>' : choice;
+        
+        newRow.appendChild(newTd);
 
-    }
+        rankTable.appendChild(newRow);
+    })
 
 }
 
+
+
 const c = new ChoiceProcess(allChoices);
+populateRankTable(allChoices, c.pivIdx);
+
+const leftOption = document.getElementById('left-container');
+const rightOption = document.getElementById('right-container');
+
+leftOption.querySelector('h2').innerHTML = c.initPivot;
+rightOption.querySelector('h2').innerHTML = c.remainingChoices[0];
+
+leftOption.addEventListener('click', ()=>{
+    console.log('left clicked')
+});
+rightOption.addEventListener('click', ()=>{
+    console.log('right clicked')
+});
+
+
+
 
 
