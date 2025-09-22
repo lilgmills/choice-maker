@@ -35,10 +35,36 @@ class ChoiceProcess {
             return index !== this.pivIdx;
         })
 
+        this.choiceIndex = 0;
+        this.stopIndex = this.remainingChoices.length;
+
+        this.choicePair = {
+            left: {
+                index: this.pivIdx,
+                title: this.initPivot,
+            },
+            right: {
+                index: this.choiceIndex,
+                title: this.remainingChoices[this.choiceIndex],
+            }
+        }
+
     }
 
     randIndex(lengthOfList) {
         return Math.floor(Math.random()*lengthOfList)
+    }
+
+    continue() {
+        return this.choiceIndex + 1 < this.stopIndex;
+    }
+
+    next() {
+        this.choiceIndex += 1;
+        this.choicePair.right.index = this.choiceIndex;
+        this.choicePair.right.title = this.remainingChoices[this.choiceIndex];
+
+
     }
 
 }
@@ -72,14 +98,25 @@ populateRankTable(allChoices, c.pivIdx);
 const leftOption = document.getElementById('left-container');
 const rightOption = document.getElementById('right-container');
 
-leftOption.querySelector('h2').innerHTML = c.initPivot;
-rightOption.querySelector('h2').innerHTML = c.remainingChoices[0];
+const leftHeader = leftOption.querySelector('h2');
+const rightHeader = rightOption.querySelector('h2');
+
+leftHeader.innerHTML = c.choicePair.left.title;
+rightHeader.innerHTML = c.choicePair.right.title;
 
 leftOption.addEventListener('click', ()=>{
-    console.log('left clicked')
+    if(c.continue()) {
+        c.next();
+        leftHeader.innerHTML = c.choicePair.left.title;
+        rightHeader.innerHTML = c.choicePair.right.title;
+    }
 });
 rightOption.addEventListener('click', ()=>{
-    console.log('right clicked')
+    if(c.continue()) {
+        c.next();
+        leftHeader.innerHTML = c.choicePair.left.title;
+        rightHeader.innerHTML = c.choicePair.right.title;
+    }
 });
 
 
