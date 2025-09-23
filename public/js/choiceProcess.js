@@ -10,6 +10,11 @@ export class ChoiceProcess {
 
         this.leftSelectionState = true;
         this.rightSelectionState = false;
+
+        this.parent;
+
+        this.upperRanking;
+        this.lowerRanking;
         
         this.complete = this.len <= 1;
 
@@ -79,6 +84,17 @@ export class ChoiceProcess {
                 this.refreshRightScreenBox(LEFT);
                 
             }
+
+            if(this.leftPointer <= this.rightPointer) {
+                console.log("WhoA! we finished sorting on this pivot! We can put the pivot in the right place and start sorting our sublists")
+                this.upperRanking = this.ranking.slice(0, this.rightPointer);
+                this.lowerRanking = this.ranking.slice(this.leftPointer, this.len);
+                console.log(this.upperRanking)
+                console.log(this.lowerRanking)
+                console.log([...this.upperRanking, this.initPivot, ...this.lowerRanking]);
+
+            }
+            return;
         }
 
         if(this.leftSelectionState) {
@@ -95,7 +111,17 @@ export class ChoiceProcess {
                 this.refreshRightScreenBox(RIGHT);
                 this.leftSelectionState = false;
                 this.rightSelectionState = true;
-            } 
+            }
+            if(this.leftPointer <= this.rightPointer) {
+                console.log("WhoA! we finished sorting on this pivot! We can put the pivot in the right place and start sorting our sublists")
+                this.upperRanking = this.ranking.slice(0, this.rightPointer);
+                this.lowerRanking = this.ranking.slice(this.leftPointer, this.len);
+                console.log(this.upperRanking)
+                console.log(this.lowerRanking)
+                console.log([...this.upperRanking, this.initPivot, ...this.lowerRanking]);
+
+            }
+            return;
         }
     }
 
