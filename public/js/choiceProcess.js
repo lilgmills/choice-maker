@@ -1,4 +1,5 @@
 import {LEFT, RIGHT, PIVOT } from './constants.js';
+import { choicePair } from './choiceModel.js';
 
 export class ChoiceProcess {
     
@@ -15,11 +16,24 @@ export class ChoiceProcess {
 
         this.upperRanking;
         this.lowerRanking;
+
+        this.upperChoiceProcess;
+        this.lowerChoiceProcess;
         
-        this.complete = this.len <= 1;
+        this.complete = false;
 
         this.rightPointer = (0 == this.pivIdx) ? 1 : 0;
         this.leftPointer = (this.len - 1 == this.pivIdx)? this.len - 2 : this.len - 1;
+
+        this.currentMatchup = new choicePair({
+            left_id: PIVOT,
+            left_idx: c.pivIdx,
+            left_val: c.initPivot
+        }, {
+            right_id: LEFT,
+            right_idx: c.leftPointer,
+            right_val: c.ranking[c.leftPointer],
+        });
     }
 
     randIndex(lengthOfList) {
@@ -62,6 +76,11 @@ export class ChoiceProcess {
         console.log("unchosen: " + this.translate(otherOne.id))
         console.log("correct order?")
 
+        if(this.complete && this.upperChoiceProcess.complete && this.lowerChoiceProcess.complete) {
+            console.log("We are completely sorted. Do nothing");
+            return
+        }
+
         if(this.rightSelectionState) {
             console.log("We are currently in the process of selecting the right pointer");
             if(chosen.id == RIGHT) {
@@ -92,15 +111,14 @@ export class ChoiceProcess {
                     "\nNow we must divide the two and start a choice process on one of them")
                 this.upperRanking = this.ranking.slice(0, this.rightPointer);
                 this.lowerRanking = this.ranking.slice(this.rightPointer, this.len);
-                console.log(this.upperRanking)
-                console.log(this.lowerRanking)
-                console.log([...this.upperRanking, ...this.lowerRanking]);
+                console.log("upper ranking:",this.upperRanking)
+                console.log("lower ranking:",this.lowerRanking)
+                console.log("total ranking: (note: pivot element is not in the \"right position\", because it doesn't need to be. We just need the partitions, we're not putting the pivot at its sorted index right away.)",[...this.upperRanking, ...this.lowerRanking]);
 
             }
-            return;
         }
 
-        if(this.leftSelectionState) {
+        else if(this.leftSelectionState) {
             console.log("We are currently in the process of selecting the left pointer")
             if(chosen.id == PIVOT) {
                 console.log("The user chose the pivot, so we keep looking")
@@ -123,17 +141,29 @@ export class ChoiceProcess {
 
                 this.upperRanking = this.ranking.slice(0, this.leftPointer);
                 this.lowerRanking = this.ranking.slice(this.leftPointer, this.len);
-                console.log(this.upperRanking)
-                console.log(this.lowerRanking)
-                console.log([...this.upperRanking, ...this.lowerRanking]);
+                console.log("upper ranking:",this.upperRanking)
+                console.log("lower ranking:",this.lowerRanking)
+                console.log("total ranking: (note: pivot element is not in the \"right position\", because it doesn't need to be. We just need the partitions, we're not putting the pivot at its sorted index right away.)",[...this.upperRanking, ...this.lowerRanking]);
 
             }
-            return;
+        }
+
+        if (this.complete) {
+            this.upperChoiceProcess = new ChoiceProcess(this.upperRanking);
+            this.lowerChoiceProcess = new ChoiceProcess(this.lowerRanking);
+            this.upperChoiceProcess.parent = this;
+            this.upperLowerProcess.parent = this;
+
         }
     }
 
     translate(id) {
         return ["left", "right", "pivot"][id];
+    }
+
+    totallyComplete() {
+        if (this.len <= 1) return true;
+        return this.complete && this.upperChoiceProcess.complete && this.lowerChoiceProcess.complete;
     }
 
 
