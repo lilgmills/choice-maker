@@ -86,12 +86,15 @@ export class ChoiceProcess {
             }
 
             if(this.leftPointer <= this.rightPointer) {
-                console.log("WhoA! we finished sorting on this pivot! We can put the pivot in the right place and start sorting our sublists")
+                console.log("WhoA! we finished sorting on this pivot! Our sublists are now known." +
+                    "\nEverything up to, but not including the right pointer, has been matched to the 'upper ranking'" +
+                    "\nEverything at the right pointer or above has been matched to the 'lower ranking'" + 
+                    "\nNow we must divide the two and start a choice process on one of them")
                 this.upperRanking = this.ranking.slice(0, this.rightPointer);
-                this.lowerRanking = this.ranking.slice(this.leftPointer, this.len);
+                this.lowerRanking = this.ranking.slice(this.rightPointer, this.len);
                 console.log(this.upperRanking)
                 console.log(this.lowerRanking)
-                console.log([...this.upperRanking, this.initPivot, ...this.lowerRanking]);
+                console.log([...this.upperRanking, ...this.lowerRanking]);
 
             }
             return;
@@ -113,12 +116,16 @@ export class ChoiceProcess {
                 this.rightSelectionState = true;
             }
             if(this.leftPointer <= this.rightPointer) {
-                console.log("WhoA! we finished sorting on this pivot! We can put the pivot in the right place and start sorting our sublists")
-                this.upperRanking = this.ranking.slice(0, this.rightPointer);
+                console.log("WhoA! we finished sorting on this pivot! Our sublists are now known." +
+                    "\nEverything up to, but not including the left pointer, has been matched to the 'upper ranking'" +
+                    "\nEverything at the left pointer or above has been matched to the 'lower ranking'" + 
+                    "\nNow we must divide the two and start a choice process on one of them")
+
+                this.upperRanking = this.ranking.slice(0, this.leftPointer);
                 this.lowerRanking = this.ranking.slice(this.leftPointer, this.len);
                 console.log(this.upperRanking)
                 console.log(this.lowerRanking)
-                console.log([...this.upperRanking, this.initPivot, ...this.lowerRanking]);
+                console.log([...this.upperRanking, ...this.lowerRanking]);
 
             }
             return;
