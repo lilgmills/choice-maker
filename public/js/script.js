@@ -14,8 +14,11 @@ let choice = new choicePair({
         }, {
             right_id: LEFT,
             right_idx: c.leftPointer,
-            right_val: c.initRanking[c.leftPointer],
+            right_val: c.ranking[c.leftPointer],
         });
+
+
+c.currentMatchup = choice;
 
 const leftOption = document.getElementById('left-container');
 const rightOption = document.getElementById('right-container');
@@ -23,21 +26,30 @@ const rightOption = document.getElementById('right-container');
 const leftHeader = leftOption.querySelector('h2');
 const rightHeader = rightOption.querySelector('h2');
 
-leftHeader.innerHTML = choice.left.title;
-rightHeader.innerHTML = choice.right.title;
+function refreshOptions() {
+    leftHeader.innerHTML = c.currentMatchup.left.title;
+    rightHeader.innerHTML = c.currentMatchup.right.title;
+}
+
+refreshOptions();
 
 leftOption.addEventListener('click', ()=>{
     //event handler my beloved
     // first we want to know if we clicked on the pivot, the left pointer, or the right pointer
-    let identity = choice.left.id;
-    let otherOne = choice.right.id;
-    c.identify(identity);
+    let chosen = choice.left;
+    let otherOne = choice.right;
+    c.doSomething(chosen, otherOne);
+    refreshOptions();
+    populateRankTable(c.ranking, c.pivIdx);
+
 });
 rightOption.addEventListener('click', ()=>{
     //probably the same event handler
-    let identity = choice.right.id;
-    let otherOne = choice.left.id;
-    c.identify(identity);
+    let chosen = choice.right;
+    let otherOne = choice.left;
+    c.doSomething(chosen, otherOne);
+    refreshOptions();
+    populateRankTable(c.ranking, c.pivIdx);
 });
 
 

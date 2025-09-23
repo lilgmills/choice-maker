@@ -1,5 +1,6 @@
 export function populateRankTable(rankedList, currPiv) {
     const rankTable = document.getElementById('rank-table');
+    rankTable.replaceChildren();
     
     rankedList.forEach((choice, index) => {
         const newRow = document.createElement('tr');
