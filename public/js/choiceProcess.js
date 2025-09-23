@@ -1,4 +1,7 @@
+import {LEFT, RIGHT, PIVOT } from './constants.js';
+
 export class ChoiceProcess {
+    
     constructor(choices) {
         this.initRanking = choices;
         this.pivIdx = this.randIndex(this.initRanking.length)
@@ -7,17 +10,20 @@ export class ChoiceProcess {
             return index !== this.pivIdx;
         })
 
-        this.leftPointer = 0;
-        this.rightPointer = this.remainingChoices.length - 1;
+        this.rightPointer = 0;
+        this.leftPointer = this.remainingChoices.length - 1;
 
         this.choicePair = {
             left: {
-                index: this.pivIdx,
-                title: this.initPivot,
+                identity: 0,
+                index: this.leftPointer,
+                title: this.remainingChoices[this.leftPointer],
             },
             right: {
-                index: this.choiceIndex,
-                title: this.remainingChoices[this.choiceIndex],
+                identity: 2,
+                index: this.pivIdx,
+                title: this.initPivot,
+                
             }
         }
 
@@ -27,15 +33,14 @@ export class ChoiceProcess {
         return Math.floor(Math.random()*lengthOfList)
     }
 
-    continue() {
-        return this.choiceIndex + 1 < this.stopIndex;
-    }
-
-    next() {
-        this.choiceIndex += 1;
-        this.choicePair.right.index = this.choiceIndex;
-        this.choicePair.right.title = this.remainingChoices[this.choiceIndex];
-
+    identify(identity) {
+        if (identity === LEFT) {
+            console.log("congrats, you clicked on the left pointer")
+        } else if (identity === RIGHT) {
+            console.log("congrats, you clicked on the right pointer")
+        } else if (identity === PIVOT){
+            console.log("congrats, you clicked on the pivot")
+        }
 
     }
 

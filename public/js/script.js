@@ -1,5 +1,6 @@
 import { ChoiceProcess } from './choiceProcess.js';
 import { populateRankTable } from './rankTable.js';
+import {LEFT, RIGHT, PIVOT } from './constants.js';
 
 const allChoices = [
     "Dune",
@@ -40,18 +41,15 @@ leftHeader.innerHTML = c.choicePair.left.title;
 rightHeader.innerHTML = c.choicePair.right.title;
 
 leftOption.addEventListener('click', ()=>{
-    if(c.continue()) {
-        c.next();
-        leftHeader.innerHTML = c.choicePair.left.title;
-        rightHeader.innerHTML = c.choicePair.right.title;
-    }
+    //event handler my beloved
+    // first we want to know if we clicked on the pivot, the left pointer, or the right pointer
+    let identity = c.choicePair.left.identity;
+    c.identify(identity);
 });
 rightOption.addEventListener('click', ()=>{
-    if(c.continue()) {
-        c.next();
-        leftHeader.innerHTML = c.choicePair.left.title;
-        rightHeader.innerHTML = c.choicePair.right.title;
-    }
+    //probably the same event handler
+    let identity = c.choicePair.right.identity;
+    c.identify(identity);
 });
 
 
