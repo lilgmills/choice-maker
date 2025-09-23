@@ -8,10 +8,11 @@ export function transitionProcess(c) {
         document.getElementById('rank-table').querySelector('th').style.color = 'green';
         return c;
     }
-    if(c.upperChoiceProcess.complete) {
-        return c.lowerChoiceProcess
+    if(c.complete) {
+        if(c.upperChoiceProcess.complete) return c.lowerChoiceProcess
+        else return c.upperChoiceProcess;
     }
-    else {
-        return c.upperChoiceProcess;
-    }
+
+    return c;
+    
 }

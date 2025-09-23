@@ -27,12 +27,12 @@ export class ChoiceProcess {
 
         this.currentMatchup = new choicePair({
             left_id: PIVOT,
-            left_idx: c.pivIdx,
-            left_val: c.initPivot
+            left_idx: this.pivIdx,
+            left_val: this.initPivot
         }, {
             right_id: LEFT,
-            right_idx: c.leftPointer,
-            right_val: c.ranking[c.leftPointer],
+            right_idx: this.leftPointer,
+            right_val: this.ranking[this.leftPointer],
         });
     }
 
@@ -71,14 +71,19 @@ export class ChoiceProcess {
         }
     }
 
-    doSomething(chosen, otherOne) {
+    doSomething(chosen) {
         console.log("chosen: " + this.translate(chosen.id))
-        console.log("unchosen: " + this.translate(otherOne.id))
         console.log("correct order?")
 
         if(this.complete && this.upperChoiceProcess.complete && this.lowerChoiceProcess.complete) {
-            console.log("We are completely sorted. Do nothing");
-            return
+            return;
+        }
+        else if (this.complete) {
+            this.upperChoiceProcess = new ChoiceProcess(this.upperRanking);
+            this.lowerChoiceProcess = new ChoiceProcess(this.lowerRanking);
+            this.upperChoiceProcess.parent = this;
+            this.upperLowerProcess.parent = this;
+            return;
         }
 
         if(this.rightSelectionState) {
@@ -109,6 +114,9 @@ export class ChoiceProcess {
                     "\nEverything up to, but not including the right pointer, has been matched to the 'upper ranking'" +
                     "\nEverything at the right pointer or above has been matched to the 'lower ranking'" + 
                     "\nNow we must divide the two and start a choice process on one of them")
+                this.leftSelectionState = false;
+                this.rightSelectionState = false;
+                
                 this.upperRanking = this.ranking.slice(0, this.rightPointer);
                 this.lowerRanking = this.ranking.slice(this.rightPointer, this.len);
                 console.log("upper ranking:",this.upperRanking)
@@ -138,7 +146,8 @@ export class ChoiceProcess {
                     "\nEverything up to, but not including the left pointer, has been matched to the 'upper ranking'" +
                     "\nEverything at the left pointer or above has been matched to the 'lower ranking'" + 
                     "\nNow we must divide the two and start a choice process on one of them")
-
+                this.leftSelectionState = false;
+                this.rightSelectionState = false;
                 this.upperRanking = this.ranking.slice(0, this.leftPointer);
                 this.lowerRanking = this.ranking.slice(this.leftPointer, this.len);
                 console.log("upper ranking:",this.upperRanking)
@@ -148,13 +157,7 @@ export class ChoiceProcess {
             }
         }
 
-        if (this.complete) {
-            this.upperChoiceProcess = new ChoiceProcess(this.upperRanking);
-            this.lowerChoiceProcess = new ChoiceProcess(this.lowerRanking);
-            this.upperChoiceProcess.parent = this;
-            this.upperLowerProcess.parent = this;
-
-        }
+        
     }
 
     translate(id) {

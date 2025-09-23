@@ -4,7 +4,7 @@ import { transitionProcess } from './transitionProcess.js'
 import { allChoices } from './data.js';
 
 let c = new ChoiceProcess(allChoices);
-populateRankTable(allChoices, c.pivIdx);
+populateRankTable(c.ranking, c.pivIdx, "Ranking in Process", "black");
 
 const leftOption = document.getElementById('left-container');
 const rightOption = document.getElementById('right-container');
@@ -20,19 +20,26 @@ function refreshOptions() {
 refreshOptions();
 
 leftOption.addEventListener('click', ()=>{
+    if(c.totallyComplete()) {
+        return;
+    }
+    
     let chosen = c.currentMatchup.left;
     c.doSomething(chosen);
     c = transitionProcess(c);
     refreshOptions();
-    populateRankTable(c.ranking, c.pivIdx);
-
+    populateRankTable(c.ranking, c.pivIdx, "Ranking in Process", "black");
 });
 rightOption.addEventListener('click', ()=>{
+    if(c.totallyComplete()) {
+        return;
+    }
+
     let chosen = c.currentMatchup.right;
     c.doSomething(chosen);
     c = transitionProcess(c);
     refreshOptions();
-    populateRankTable(c.ranking, c.pivIdx);
+    populateRankTable(c.ranking, c.pivIdx, "Ranking in Process", "black");
 });
 
 
