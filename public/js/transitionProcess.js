@@ -1,6 +1,7 @@
 export function transitionProcess(c) {
     while(c.parent && c.totallyComplete()) {
-        let c = c.parent;
+        c = c.parent;
+        c.ranking = [...c.upperChoiceProcess.ranking, ...c.lowerChoiceProcess.ranking];
     }
     if(c.totallyComplete()) {
         console.log("We have finished the process. The list is sorted")
@@ -8,8 +9,9 @@ export function transitionProcess(c) {
         document.getElementById('rank-table').querySelector('th').style.color = 'green';
         return c;
     }
-    if(c.complete) {
-        if(c.upperChoiceProcess.complete) return c.lowerChoiceProcess
+    if(c.partitioned) {
+        console.log("Heyyyyyy something really bad is happening around here")
+        if(c.upperChoiceProcess.partitioned) return c.lowerChoiceProcess
         else return c.upperChoiceProcess;
     }
 

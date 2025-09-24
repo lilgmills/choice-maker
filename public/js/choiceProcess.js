@@ -20,7 +20,7 @@ export class ChoiceProcess {
         this.upperChoiceProcess;
         this.lowerChoiceProcess;
         
-        this.complete = false;
+        this.partitioned = this.len <= 1;
 
         this.rightPointer = (0 == this.pivIdx) ? 1 : 0;
         this.leftPointer = (this.len - 1 == this.pivIdx)? this.len - 2 : this.len - 1;
@@ -75,16 +75,10 @@ export class ChoiceProcess {
         console.log("chosen: " + this.translate(chosen.id))
         console.log("correct order?")
 
-        if(this.complete && this.upperChoiceProcess.complete && this.lowerChoiceProcess.complete) {
+        if(this.partitioned && this.upperChoiceProcess.partitioned && this.lowerChoiceProcess.partitioned) {
             return;
         }
-        else if (this.complete) {
-            this.upperChoiceProcess = new ChoiceProcess(this.upperRanking);
-            this.lowerChoiceProcess = new ChoiceProcess(this.lowerRanking);
-            this.upperChoiceProcess.parent = this;
-            this.upperLowerProcess.parent = this;
-            return;
-        }
+        
 
         if(this.rightSelectionState) {
             console.log("We are currently in the process of selecting the right pointer");
@@ -110,6 +104,7 @@ export class ChoiceProcess {
             }
 
             if(this.leftPointer <= this.rightPointer) {
+                this.partitioned = true;
                 console.log("WhoA! we finished sorting on this pivot! Our sublists are now known." +
                     "\nEverything up to, but not including the right pointer, has been matched to the 'upper ranking'" +
                     "\nEverything at the right pointer or above has been matched to the 'lower ranking'" + 
@@ -142,6 +137,7 @@ export class ChoiceProcess {
                 this.rightSelectionState = true;
             }
             if(this.leftPointer <= this.rightPointer) {
+                this.partitioned = true;
                 console.log("WhoA! we finished sorting on this pivot! Our sublists are now known." +
                     "\nEverything up to, but not including the left pointer, has been matched to the 'upper ranking'" +
                     "\nEverything at the left pointer or above has been matched to the 'lower ranking'" + 
@@ -157,6 +153,14 @@ export class ChoiceProcess {
             }
         }
 
+        if (this.partitioned) {
+            this.upperChoiceProcess = new ChoiceProcess(this.upperRanking);
+            this.lowerChoiceProcess = new ChoiceProcess(this.lowerRanking);
+            this.upperChoiceProcess.parent = this;
+            this.lowerChoiceProcess.parent = this;
+            return;
+        }
+
         
     }
 
@@ -166,7 +170,7 @@ export class ChoiceProcess {
 
     totallyComplete() {
         if (this.len <= 1) return true;
-        return this.complete && this.upperChoiceProcess.complete && this.lowerChoiceProcess.complete;
+        return this.partitioned && this.upperChoiceProcess.partitioned && this.lowerChoiceProcess.partitioned;
     }
 
 
