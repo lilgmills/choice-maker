@@ -10,23 +10,39 @@
     
 </head>
 <body>
-    <div id="title">
-        <h1> Which would you rather keep? </h1>
-    </div>
-    <div id="main-container">
-        <div id="comparison-container">
-            <div id="left-container">
-                <h2>Left Option</h2>
-            </div><div id="right-container">
-                <h2>Right Option</h2>
-            </div>
-        </div>
+    <!-- Initial user input -->
+    <div id="setup-container">
+        <h2>Set your ranking question</h2>
+        <label for="question-input">Question (e.g. Which do you prefer?)</label><br>
+        <input type="text" id="question-input" placeholder="Enter your guiding question" style="width: 100%;"><br><br>
+
+        <label for="choices-input">Enter your choices (one per line)</label><br>
+        <textarea id="choices-input" placeholder="Pizza\nSushi\nTacos" rows="8" style = "width: 100%;"></textarea><br><br>
+
+        <button id="start-button">Start Ranking</button>
     </div>
 
-    <div id="current-ranking">
-        <table id="rank-table">
-        </table>
+    <!-- Main app interface (hidden initially) -->
+    <div id="app" style="display: none;">
+        <div id="title">
+            <h1> Which would you rather keep? </h1>
+        </div>
+        <div id="main-container">
+            <div id="comparison-container">
+                <div id="left-container">
+                    <h2>Left Option</h2>
+                </div><div id="right-container">
+                    <h2>Right Option</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="current-ranking">
+            <table id="rank-table">
+            </table>
+        </div>
     </div>
+    
     <script type="module" src="/js/script.js"></script>
     <script>
         let hoverColor = '#8f8';
