@@ -53,7 +53,7 @@ startButton.addEventListener('click', () => {
 
 function startChoiceProcess(allChoices) {
     c = new ChoiceProcess(allChoices);
-    refreshOptions;
+    refreshOptions();
     populateRankTable(c.ranking, c.pivIdx, "Ranking in Process", "black");
 }
 
